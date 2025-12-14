@@ -364,6 +364,14 @@ button {
     margin-bottom: 2rem;
 }
 
+.version-footer {
+    position: absolute;
+    bottom: 1rem;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.8);
+    font-family: monospace;
+}
+
 .win-content {
     text-align: center;
     background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);

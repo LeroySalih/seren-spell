@@ -25,6 +25,12 @@ const playAgainBtn = document.getElementById('play-again-btn');
 
 // Init
 async function initGame() {
+    // Display Version
+    if (typeof appVersion !== 'undefined') {
+        const footer = document.getElementById('version-footer');
+        if (footer) footer.textContent = `v${appVersion}`;
+    }
+
     await loadQueue();
     // Don't start game yet, wait for user to click Start
 }
