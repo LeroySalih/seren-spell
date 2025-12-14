@@ -147,8 +147,13 @@ function handleSuccess() {
     speakWord("Great job!");
 
     // Scoring
-    const points = currentWordObj.category === "Year 5/6" ? 10 : 5;
-    const newScore = score + points;
+    let points = 0;
+    if (isFirstAttempt) {
+        points = currentWordObj.category === "Year 5/6" ? 10 : 5;
+    }
+    // If not first attempt, points remains 0
+
+    const newScore = Math.max(0, score + points); // Ensure score doesn't go negative (though adding 0 or positive won't)
     updateScore(newScore);
 
     // Queue Logic
@@ -183,6 +188,10 @@ function handleError() {
     feedbackEl.textContent = `Oops! It's spelled "${currentWordObj.word}". Try again!`;
     feedbackEl.className = "feedback error";
     isFirstAttempt = false;
+
+    // Deduct 5 points
+    const newScore = Math.max(0, score - 5);
+    updateScore(newScore);
 
     // Shake animation
     appContainer.classList.add('shake');
