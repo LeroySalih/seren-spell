@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spelling Star</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="landing-page" class="landing-page">
+        <h1 class="title">Spelling Star 🌟</h1>
+        <p class="subtitle">Can you reach 100 points?</p>
+        <button id="start-btn" class="btn primary-btn">Start Game</button>
+    </div>
+
+    <div class="app-container hidden">
+        <header>
+            <div class="score-board">
+                <span class="star-icon">⭐</span>
+                <span id="score">0</span>
+            </div>
+            <button id="calendar-btn" class="icon-btn" aria-label="View Streak">📅</button>
+            <h1>Spelling Star</h1>
+        </header>
+
+        <main>
+            <div class="game-area">
+                <div class="character-container">
+                    <!-- Placeholder for a friendly mascot if we add one later, or just a central focus -->
+                    <div class="speaker-icon" id="speak-btn" role="button" tabindex="0" aria-label="Hear the word">
+                        🔊
+                    </div>
+                    <p class="instruction">Click to hear the word!</p>
+                </div>
+
+                <div class="input-area">
+                    <input type="text" id="word-input" placeholder="Type here..." autocomplete="off" spellcheck="false">
+                    <button id="check-btn">Check</button>
+                </div>
+
+                <div id="feedback-message" class="feedback"></div>
+            </div>
+        </main>
+
+        <footer>
+            <button id="next-btn" class="secondary-btn hidden">Next Word ➔</button>
+        </footer>
+    </div>
+
+    <!-- Calendar Modal -->
+    <div id="calendar-modal" class="modal hidden">
+        <div class="modal-content">
+            <span id="close-modal" class="close">&times;</span>
+            <h2>Your Streak</h2>
+            <div id="calendar-grid" class="calendar-grid"></div>
+        </div>
+    </div>
+
+    <!-- Win Modal -->
+    <div id="win-modal" class="modal hidden">
+        <div class="modal-content win-content">
+            <h2>🎉 YOU WIN! 🎉</h2>
+            <p>You reached 100 points! You are a Spelling Superstar!</p>
+            <div class="star-rating">⭐⭐⭐⭐⭐</div>
+            <button id="play-again-btn" class="btn primary-btn">Play Again</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="words.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
